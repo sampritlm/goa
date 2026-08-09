@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HH GOA 2026 // Builder ID & PFP Frame Generator</title>
+  <meta name="description" content="Generate high-tech holographic Hacker House Goa 2026 Builder ID Cards, NFC Badges, and Cyber-Tropical PFP social media frames.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/card3d.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-official">
+
+  <!-- Dynamic Cyber-Tropical Ambient Canvas Background -->
+  <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-logo-badge">
+          <span class="logo-icon">🌴</span>
+          <span class="logo-glitch">HH'26</span>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">HACKER HOUSE <span class="text-gradient-goa">GOA 2026</span></h1>
+          <div class="brand-subtitle">
+            <span class="badge-live"><span class="pulse-dot"></span> BUILDER PROTOCOL</span>
+            <span class="separator">•</span>
+            <span class="coords">15.2993° N, 74.1240° E</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <nav class="nav-modes" role="tablist">
+        <button id="tab-btn-card" class="mode-btn active" role="tab" aria-selected="true" data-mode="card">
+          <i class="fa-solid fa-id-badge"></i>
+          <span>Solo Builder Pass</span>
+        </button>
+        <button id="tab-btn-team" class="mode-btn" role="tab" aria-selected="false" data-mode="team">
+          <i class="fa-solid fa-people-group"></i>
+          <span>Squad / Team Frame</span>
+        </button>
+        <button id="tab-btn-pfp" class="mode-btn" role="tab" aria-selected="false" data-mode="pfp">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>PFP Studio</span>
+        </button>
+        <button id="tab-btn-gallery" class="mode-btn" role="tab" aria-selected="false" data-mode="gallery">
+          <i class="fa-solid fa-award"></i>
+          <span>Hall of Fame</span>
+          <span id="gallery-count-badge" class="pill-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- Quick Action Utilities -->
+      <div class="header-actions">
+        <button id="btn-sound-toggle" class="icon-tool-btn" title="Toggle Cyber Audio FX" aria-label="Toggle sound">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button id="btn-randomize-builder" class="btn-secondary btn-sm" title="Generate Random Builder Persona">
+          <i class="fa-solid fa-dice"></i>
+          <span>Randomize</span>
+        </button>
+        <button id="btn-print-mode" class="btn-secondary btn-sm" title="Print Physical Badge">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Pass</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main class="main-layout">
+    
+    <!-- LEFT COLUMN: Live Interactive Viewport & 3D Stage -->
+    <section class="preview-stage-container" aria-label="Live Preview Stage">
+      <div class="preview-header-bar">
+        <div class="preview-status">
+          <span class="status-indicator"></span>
+          <span id="preview-mode-label" class="mode-status-text">HOLOGRAPHIC ID PASS // INTERACTIVE 3D</span>
+        </div>
+        <div class="preview-stage-tools">
+          <!-- Card Specific Tools -->
+          <div id="card-stage-controls" class="stage-tool-group">
+            <button id="btn-flip-card" class="btn-micro" title="Flip to Back / Front (Spacebar)">
+              <i class="fa-solid fa-arrows-rotate"></i> Flip Pass
+            </button>
+            <button id="btn-toggle-lanyard" class="btn-micro" title="Toggle Lanyard Clip">
+              <i class="fa-solid fa-ribbon"></i> Lanyard
+            </button>
+            <button id="btn-toggle-tilt" class="btn-micro active" title="Toggle 3D Mouse Parallax">
+              <i class="fa-solid fa-cube"></i> 3D Tilt
+            </button>
+          </div>
+          <!-- PFP Specific Tools -->
+          <div id="pfp-stage-controls" class="stage-tool-group hidden">
+            <div class="aspect-selector">
+              <button class="aspect-btn active" data-aspect="1:1" title="Square PFP (1:1)">
+                <i class="fa-regular fa-square"></i> 1:1 PFP
+              </button>
+              <button class="aspect-btn" data-aspect="9:16" title="Story / Reel (9:16)">
+                <i class="fa-solid fa-mobile-screen"></i> Story
+              </button>
+              <button class="aspect-btn" data-aspect="3:1" title="Twitter Header (3:1)">
+                <i class="fa-solid fa-panorama"></i> Header
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Stage Canvas Area -->
+      <div class="stage-viewport" id="stage-viewport">
+
+        <!-- BUILDER ID CARD VIEW (3D Interactive Hologram) -->
+        <div id="card-3d-scene" class="card-3d-scene">
+          
+          <!-- Animated Lanyard Strap Graphic -->
+          <div id="lanyard-element" class="lanyard-container">
+            <div class="lanyard-strap">
+              <div class="lanyard-text-track">
+                <span>HACKER HOUSE GOA 2026</span> • <span>BUILD THE FUTURE</span> • <span>HACKER HOUSE GOA 2026</span> • <span>BUILD THE FUTURE</span>
+              </div>
+            </div>
+            <div class="lanyard-clip">
+              <div class="clip-metal-ring"></div>
+              <div class="clip-clasp"></div>
+            </div>
+          </div>
+
+          <!-- The Flippable 3D Card Object -->
+          <div id="interactive-card" class="card-3d-wrapper" tabindex="0" role="region" aria-label="Interactive Builder ID Card">
+            
+            <!-- CARD FRONT -->
+            <div class="card-side card-front" id="card-front-view">
+              <!-- Holographic Rainbow Foil Layer -->
+              <div class="card-hologram-layer" id="card-holo-glare"></div>
+              <div class="card-shimmer-sparkles"></div>
+              
+              <!-- Card Slot / Punch Hole -->
+              <div class="card-punch-hole">
+                <div class="punch-cutout"></div>
+              </div>
+
+              <!-- Card Header -->
+              <div class="card-front-header">
+                <div class="card-brand">
+                  <div class="card-logo-icon">🌴⚡</div>
+                  <div class="card-brand-titles">
+                    <span class="card-event-name">HH GOA 2026</span>
+                    <span class="card-event-tag">OFFICIAL BUILDER PASS</span>
+                  </div>
+                </div>
+                <div class="card-chip-container">
+                  <div class="nfc-chip-graphic">
+                    <div class="chip-circuit"></div>
+                    <i class="fa-solid fa-wifi nfc-wave-icon"></i>
+                  </div>
+                  <span id="card-track-badge" class="track-pill-badge">AI & AGENTS</span>
+                </div>
+              </div>
+
+              <!-- Builder Main Info Box -->
+              <div class="card-builder-section">
+                <div class="builder-avatar-frame" id="card-avatar-container">
+                  <img id="card-avatar-img" src="" alt="Builder Avatar" class="builder-avatar-img">
+                  <div class="avatar-cyber-corners"></div>
+                  <div class="avatar-scanner-line"></div>
+                </div>
+
+                <div class="builder-details">
+                  <div class="builder-role-tag" id="card-display-role">CORE BUILDER</div>
+                  <h2 class="builder-name" id="card-display-name">Satoshi Dev</h2>
+                  <div class="builder-handle" id="card-display-handle">@satoshigoa</div>
+                  <div class="builder-meta">
+                    <span class="builder-project" id="card-display-project"><i class="fa-solid fa-laptop-code"></i> Autonomous Agents</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Custom Builder Tagline & Bio -->
+              <div class="card-quote-section">
+                <p id="card-display-tagline" class="builder-tagline">"Building the next-gen decentralized agent mesh in the Goa sun 🌴⚡"</p>
+              </div>
+
+              <!-- Sticker Floating Layer on Card -->
+              <div id="card-stickers-layer" class="stickers-canvas-layer"></div>
+
+              <!-- Card Footer & Security Barcode / QR -->
+              <div class="card-front-footer">
+                <div class="card-security-block">
+                  <div class="hash-id-row">
+                    <span class="label">PASS ID:</span>
+                    <span id="card-display-pass-id" class="value-id">#HH-GOA-26-4091</span>
+                  </div>
+                  <div class="hash-verify-row">
+                    <span class="label">VERIFY:</span>
+                    <span id="card-display-hash" class="value-hash">0x9a8f...4e21</span>
+                  </div>
+                  <div class="barcode-graphic">
+                    <div class="barcode-lines"></div>
+                  </div>
+                </div>
+
+                <div class="card-qr-box">
+                  <canvas id="card-qr-canvas" width="68" height="68"></canvas>
+                  <span class="qr-subtext">SCAN PASS</span>
+                </div>
+              </div>
+
+              <!-- Microprint security watermark line -->
+              <div class="card-microprint">
+                HACKER HOUSE GOA 2026 • OFFICIAL BUILDER DELEGATE • MORJIM BEACH RESORT • PROOF OF SHIP
+              </div>
+            </div>
+
+            <!-- CARD BACK -->
+            <div class="card-side card-back" id="card-back-view">
+              <div class="card-hologram-layer"></div>
+              
+              <div class="card-punch-hole">
+                <div class="punch-cutout"></div>
+              </div>
+
+              <div class="card-back-header">
+                <div class="back-logo">🌴 HH GOA 2026</div>
+                <div class="back-pass-type">ACCESS: ALL-AREAS BUILDER</div>
+              </div>
+
+              <div class="card-back-content">
+                <!-- Schedule Highlights -->
+                <div class="back-section">
+                  <h4 class="back-section-title"><i class="fa-solid fa-calendar-days"></i> HACKATHON PROTOCOL</h4>
+                  <ul class="back-schedule-list">
+                    <li><span class="time">DAY 01:</span> Ideate & Team Sync // Opening Keynote</li>
+                    <li><span class="time">DAY 02:</span> 36-Hr Shipathon // Coconut Caffeine Surge</li>
+                    <li><span class="time">DAY 03:</span> Demo Day Arena // Sunset Beach Gala 🌅</li>
+                  </ul>
+                </div>
+
+                <!-- House Rules / Perks -->
+                <div class="back-section">
+                  <h4 class="back-section-title"><i class="fa-solid fa-shield-halved"></i> BUILDER PERKS</h4>
+                  <div class="perk-tags">
+                    <span class="perk-pill">⚡ 24/7 Hacker Lounge</span>
+                    <span class="perk-pill">🥥 Unlimited Coconuts</span>
+                    <span class="perk-pill">🌊 Beachside Co-working</span>
+                    <span class="perk-pill">🤖 AI Compute Grants</span>
+                  </div>
+                </div>
+
+                <!-- Wi-Fi & Hotlines -->
+                <div class="back-section back-grid-two">
+                  <div class="info-cell">
+                    <span class="cell-label">SSID:</span>
+                    <span class="cell-val">HH_GOA_5G_FAST</span>
+                  </div>
+                  <div class="info-cell">
+                    <span class="cell-label">WIFI KEY:</span>
+                    <span class="cell-val">ship_or_swim_2026</span>
+                  </div>
+                  <div class="info-cell">
+                    <span class="cell-label">COCONUT HOTLINE:</span>
+                    <span class="cell-val">+91 832-HACK-GOA</span>
+                  </div>
+                  <div class="info-cell">
+                    <span class="cell-label">VENUE:</span>
+                    <span class="cell-val">Morjim Bay, Goa</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-back-footer">
+                <div class="back-signature-box">
+                  <span class="sig-label">BUILDER SIGNATURE:</span>
+                  <div id="card-back-sig" class="sig-name">Satoshi Dev</div>
+                </div>
+                <div class="back-seal-stamp">
+                  <div class="seal-inner">CERTIFIED<br>BUILDER</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PFP FRAME STUDIO VIEW -->
+        <div id="pfp-stage-scene" class="pfp-stage-scene hidden">
+          <div class="pfp-canvas-container" id="pfp-canvas-container">
+            <canvas id="pfp-render-canvas" class="pfp-render-canvas" width="1024" height="1024"></canvas>
+            <div id="pfp-stickers-layer" class="stickers-canvas-layer pfp-stickers"></div>
+          </div>
+        </div>
+
+        <!-- TEAM / SQUAD FRAME STUDIO VIEW -->
+        <div id="team-stage-scene" class="team-stage-scene hidden">
+          <div class="team-canvas-container" id="team-canvas-container">
+            <canvas id="team-render-canvas" class="team-render-canvas" width="1400" height="950"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Bar Below Preview -->
+      <div class="stage-footer-actions">
+        <div class="action-main-buttons">
+          <button id="btn-export-png" class="btn-primary btn-glow">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span>Download Ultra-HD PNG</span>
+          </button>
+          <button id="btn-copy-clipboard" class="btn-secondary" title="Copy High-Res PNG to Clipboard">
+            <i class="fa-solid fa-copy"></i>
+            <span>Copy Image</span>
+          </button>
+          <button id="btn-save-gallery" class="btn-secondary" title="Save to Hall of Fame">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Save Badge</span>
+          </button>
+          <button id="btn-copy-share-link" class="btn-secondary" title="Copy public shareable link to this pass">
+            <i class="fa-solid fa-link"></i>
+            <span>Copy Link</span>
+          </button>
+          <button id="btn-share-twitter" class="btn-twitter" title="Share your pass on X">
+            <i class="fa-brands fa-x-twitter"></i>
+            <span>Share on X</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Builder Control Deck & Customization Tools -->
+    <aside class="control-deck-container" aria-label="Customization Controls">
+      
+      <!-- Studio Tabs -->
+      <div class="deck-tab-nav" role="tablist">
+        <button id="tab-profile-btn" class="deck-tab-btn active" data-deck-tab="tab-profile">
+          <i class="fa-solid fa-user-gear"></i> Profile
+        </button>
+        <button id="tab-team-btn" class="deck-tab-btn" data-deck-tab="tab-team-config">
+          <i class="fa-solid fa-people-group"></i> Squad / Team
+        </button>
+        <button class="deck-tab-btn" data-deck-tab="tab-theme">
+          <i class="fa-solid fa-palette"></i> Style & Theme
+        </button>
+        <button class="deck-tab-btn" data-deck-tab="tab-stickers">
+          <i class="fa-solid fa-icons"></i> Stickers & Badges
+        </button>
+        <button id="tab-pfp-frames-btn" class="deck-tab-btn" data-deck-tab="tab-frames">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Frames & FX
+        </button>
+      </div>
+
+      <div class="deck-tab-content-wrapper">
+
+        <!-- TAB 1: PROFILE & AVATAR -->
+        <div id="tab-profile" class="deck-tab-pane active">
+          
+          <!-- Avatar Uploader & Presets -->
+          <div class="control-group">
+            <label class="control-label">
+              <span>Builder Avatar / Photo</span>
+              <span class="label-hint">PNG, JPG, WebP</span>
+            </label>
+
+            <div class="avatar-upload-zone" id="avatar-drop-zone">
+              <input type="file" id="input-avatar-file" accept="image/*" class="file-input-hidden">
+              <div class="upload-prompt">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <span class="upload-title">Drop your photo here or <span class="text-accent">Browse</span></span>
+                <span class="upload-sub">Supports high-res camera selfies & avatars</span>
+              </div>
+            </div>
+
+            <!-- Avatar Presets -->
+            <div class="preset-avatar-row">
+              <span class="row-label">Presets:</span>
+              <div class="avatar-pill-list" id="preset-avatars-list">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- Avatar Transformation Controls -->
+            <div class="photo-tuning-grid">
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span>Zoom / Scale</span>
+                  <span id="val-avatar-zoom">100%</span>
+                </div>
+                <input type="range" id="slider-avatar-zoom" min="50" max="250" value="100" class="custom-range">
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span>Pan X</span>
+                  <span id="val-avatar-pan-x">0px</span>
+                </div>
+                <input type="range" id="slider-avatar-pan-x" min="-100" max="100" value="0" class="custom-range">
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span>Pan Y</span>
+                  <span id="val-avatar-pan-y">0px</span>
+                </div>
+                <input type="range" id="slider-avatar-pan-y" min="-100" max="100" value="0" class="custom-range">
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span>Rotate</span>
+                  <span id="val-avatar-rot">0°</span>
+                </div>
+                <input type="range" id="slider-avatar-rot" min="-180" max="180" value="0" class="custom-range">
+              </div>
+            </div>
+          </div>
+
+          <!-- Builder Credentials Form -->
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-id-card-clip"></i> Builder Credentials</h3>
+            
+            <div class="input-grid">
+              <div class="input-field">
+                <label for="input-builder-name">Full Name / Alias</label>
+                <input type="text" id="input-builder-name" value="Satoshi Dev" placeholder="e.g. Alex River" maxlength="28">
+              </div>
+              
+              <div class="input-field">
+                <label for="input-builder-handle">Handle (@X / GitHub)</label>
+                <div class="input-with-prefix">
+                  <span class="prefix">@</span>
+                  <input type="text" id="input-builder-handle" value="satoshigoa" placeholder="handle" maxlength="24">
+                </div>
+              </div>
+
+              <div class="input-field">
+                <label for="select-builder-track">Hacker Track</label>
+                <select id="select-builder-track" class="custom-select">
+                  <option value="AI & AGENTS" selected>🤖 AI & Autonomous Agents</option>
+                  <option value="SOLANA & WEB3">⚡ Solana & Web3 Ecosystem</option>
+                  <option value="FULL-STACK & CLOUD">🌐 Full-Stack Pioneers</option>
+                  <option value="HARDWARE & IOT">🔌 Hardware & Cyber-Physical</option>
+                  <option value="ZERO KNOWLEDGE">🛡️ Zero-Knowledge & Cryptography</option>
+                  <option value="FOUNDER / VENTURE">🚀 Founder & Venture Track</option>
+                </select>
+              </div>
+
+              <div class="input-field">
+                <label for="select-builder-role">Role Designation</label>
+                <select id="select-builder-role" class="custom-select">
+                  <option value="CORE BUILDER" selected>⚡ Core Builder</option>
+                  <option value="HACKATHON FINALIST">🏆 Hackathon Finalist</option>
+                  <option value="MENTOR & JUDGE">🧠 Mentor & Judge</option>
+                  <option value="SPEAKER / VIP">🎤 Keynote Speaker</option>
+                  <option value="ORGANIZER">🛡️ Hacker House Lead</option>
+                  <option value="CYBER NOMAD">🌴 Goa Cyber Nomad</option>
+                </select>
+              </div>
+
+              <div class="input-field full-width">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <label for="input-builder-title" style="margin-bottom: 0;">Generated Builder Title</label>
+                  <button type="button" id="btn-roll-title" class="btn-micro" style="padding: 2px 8px; font-size: 0.72rem;">
+                    <i class="fa-solid fa-dice"></i> Roll Title
+                  </button>
+                </div>
+                <input type="text" id="input-builder-title" value="10x Autonomous Agent Whisperer" placeholder="e.g. 10x Autonomous Agent Whisperer" maxlength="40">
+              </div>
+
+              <div class="input-field full-width">
+                <label for="input-builder-project">Project / Organization</label>
+                <input type="text" id="input-builder-project" value="Autonomous Agent Mesh" placeholder="e.g. Solana Agent Kit / CyberGoa" maxlength="36">
+              </div>
+
+              <div class="input-field full-width">
+                <label for="input-builder-tagline">Builder Tagline / Mantra</label>
+                <input type="text" id="input-builder-tagline" value="Building the next-gen decentralized agent mesh in the Goa sun 🌴⚡" placeholder="Your hackathon quote or motto" maxlength="90">
+              </div>
+
+              <div class="input-field full-width">
+                <label for="input-qr-link">QR Code Target URL</label>
+                <input type="url" id="input-qr-link" value="https://x.com/satoshigoa" placeholder="https://yourportfolio.com or github">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB: SQUAD / TEAM CONFIGURATION -->
+        <div id="tab-team-config" class="deck-tab-pane">
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-people-group"></i> Squad / Team Info</h3>
+            <div class="input-grid">
+              <div class="input-field">
+                <label for="input-team-name">Squad Name</label>
+                <input type="text" id="input-team-name" value="Goa Agent Mesh" placeholder="e.g. Solana Pirates" maxlength="28">
+              </div>
+              <div class="input-field">
+                <label for="select-team-size">Team Members</label>
+                <select id="select-team-size" class="custom-select">
+                  <option value="2">👥 2 Hackers (Duo)</option>
+                  <option value="3" selected>👥 3 Hackers (Trio)</option>
+                  <option value="4">👥 4 Hackers (Squad)</option>
+                </select>
+              </div>
+              <div class="input-field full-width">
+                <label for="input-team-project">Team Project Name</label>
+                <input type="text" id="input-team-project" value="Autonomous Agent Mesh Protocol" placeholder="Project name" maxlength="40">
+              </div>
+              <div class="input-field full-width">
+                <label for="input-team-motto">Squad Motto / War Cry</label>
+                <input type="text" id="input-team-motto" value="Heads down. Ship or ship. 4 days in Goa 🌴⚡" placeholder="Squad motto" maxlength="90">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Teammates List -->
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-users"></i> Teammate Profiles</h3>
+            <div id="teammates-input-list" class="teammates-input-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: STYLE & THEMES -->
+        <div id="tab-theme" class="deck-tab-pane">
+          
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Card Holographic Colorway</h3>
+            <div class="theme-card-grid" id="theme-presets-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-sparkles"></i> Hologram & Foil Effects</h3>
+            
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Iridescent Rainbow Foil</span>
+                <span class="toggle-desc">Dynamic prismatic glare effect</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="check-holo-foil" checked>
+                <span class="slider-round"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Holographic Sparkles</span>
+                <span class="toggle-desc">Micro-star glitters across badge surface</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="check-holo-sparkles" checked>
+                <span class="slider-round"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Cyber Scanner Bar</span>
+                <span class="toggle-desc">Animated futuristic HUD line across photo</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="check-scanner-line" checked>
+                <span class="slider-round"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-ribbon"></i> Lanyard Strap Customization</h3>
+            <div class="lanyard-color-row" id="lanyard-color-picker">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB 3: STICKERS & BADGES -->
+        <div id="tab-stickers" class="deck-tab-pane">
+          <div class="control-group">
+            <div class="section-banner">
+              <i class="fa-solid fa-hand-pointer"></i> Click any sticker to slap it onto your badge or PFP! Drag & scale in real-time.
+            </div>
+
+            <div class="sticker-categories-nav" id="sticker-category-tabs">
+              <button class="sticker-tab active" data-cat="all">All</button>
+              <button class="sticker-tab" data-cat="goa">🌴 Goa Vibes</button>
+              <button class="sticker-tab" data-cat="hacker">⚡ Hacker</button>
+              <button class="sticker-tab" data-cat="stamps">🛡️ Stamps</button>
+              <button class="sticker-tab" data-cat="tech">🤖 Tech</button>
+            </div>
+
+            <div class="stickers-grid" id="stickers-catalog-grid">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="active-stickers-controller" id="active-stickers-panel">
+              <div class="panel-header">
+                <span>Active Stickers on Card (<span id="stickers-count">0</span>)</span>
+                <button id="btn-clear-all-stickers" class="btn-micro btn-danger">Clear All</button>
+              </div>
+              <div id="active-stickers-list" class="active-stickers-list">
+                <div class="empty-state-text">No stickers attached yet. Click one above!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PFP FRAMES & FX (Active in PFP Mode) -->
+        <div id="tab-frames" class="deck-tab-pane">
+          
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-circle-notch"></i> Social Media PFP Frames</h3>
+            <div class="pfp-frames-grid" id="pfp-frames-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-sliders"></i> Photo Filters & Cyber Grading</h3>
+            <div class="filters-presets-grid" id="filters-presets-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="group-title"><i class="fa-solid fa-glasses"></i> Cyber Accessories & Overlays</h3>
+            <div class="accessories-grid" id="accessories-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- HALL OF FAME MODAL -->
+  <div id="modal-gallery" class="modal-overlay" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon">🏆</span>
+          <div>
+            <h3>HH Goa 2026 // Hall of Builders</h3>
+            <p>Your saved Builder Passes & PFPs stored locally</p>
+          </div>
+        </div>
+        <button id="btn-close-gallery" class="modal-close-btn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div id="gallery-empty-state" class="gallery-empty">
+          <i class="fa-solid fa-id-card empty-icon"></i>
+          <h4>No Badges Saved Yet!</h4>
+          <p>Customize your builder pass and click <strong>"Save Badge"</strong> to archive it in your collection.</p>
+        </div>
+        <div id="gallery-items-grid" class="gallery-grid">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-export-all-gallery" class="btn-secondary">
+          <i class="fa-solid fa-download"></i> Export All (ZIP/PNGs)
+        </button>
+        <button id="btn-clear-gallery" class="btn-danger-outline">
+          <i class="fa-solid fa-trash"></i> Clear Gallery
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT MODAL / PRINT PREVIEW -->
+  <div id="print-sheet-container" class="print-sheet-container">
+    <div class="print-page">
+      <div class="print-header">
+        <h2>HACKER HOUSE GOA 2026 // OFFICIAL BADGE PRINT SHEET</h2>
+        <p>Instructions: Print at 100% scale (A4/Letter). Cut along dotted guides, fold along center line, insert in badge pouch.</p>
+      </div>
+      <div class="print-pass-pair">
+        <div class="print-pass-half front-half">
+          <span class="fold-guide-label">FRONT PASS</span>
+          <img id="print-front-img" src="" alt="Front Pass Print">
+        </div>
+        <div class="print-fold-line">
+          <span>✂ CUT / FOLD HERE ✂</span>
+        </div>
+        <div class="print-pass-half back-half">
+          <span class="fold-guide-label">BACK PASS</span>
+          <img id="print-back-img" src="" alt="Back Pass Print">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden Offline Export Canvas -->
+  <canvas id="export-hi-res-canvas" style="display: none;"></canvas>
+
+  <!-- JavaScript Modules -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="js/stickers-data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/card-renderer.js"></script>
+  <script src="js/pfp-renderer.js"></script>
+  <script src="js/export-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
